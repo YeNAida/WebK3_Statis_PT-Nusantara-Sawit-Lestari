@@ -1,0 +1,1081 @@
+/* style.css - PT Nusantara Sawit Lestari
+   Dibuat oleh Kelompok 3 SIB 2B Polinema
+*/
+
+:root {
+    /* Color Palette */
+    --primary-color: #1b4332;
+    --primary-light: #52b788;
+    --primary-dark: #0d2b1e;
+    --accent-color: #f9c22e;
+    /* Yellow */
+    --accent-alt: #f3722c;
+    /* Orange */
+
+    /* Neutral & Backgrounds */
+    --bg-light: #ffffff;
+    --bg-cream: #faf7f2;
+    --forest: #0d2b1e;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b7280;
+    --text-light: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.08);
+
+    /* Shadows & Effects */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.08);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: all 0.3s var(--ease-smooth);
+
+    /* Typography */
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ═══════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg-light);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+}
+
+section {
+    padding: 80px 0;
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    margin-bottom: 14px;
+}
+
+.section-label::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--accent-color);
+}
+
+.section-heading {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: var(--primary-dark);
+}
+
+.hl {
+    color: var(--primary-light);
+}
+
+/* ═══════════════════════════════
+   NAVBAR
+   ═══════════════════════════════ */
+.navbar {
+    background: rgba(13, 43, 30, 0.97) !important;
+    backdrop-filter: blur(12px);
+    padding: 14px 0;
+    transition: var(--transition-base);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--text-light) !important;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-weight: 600;
+    font-size: .82rem;
+    text-transform: uppercase;
+    padding: 8px 16px !important;
+    border-radius: 6px;
+    transition: var(--transition-base);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-color) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dropdown-menu {
+    background: var(--primary-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.dropdown-item {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: .82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 10px 14px;
+    transition: var(--transition-base);
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color);
+}
+
+/* ═══════════════════════════════
+   HERO
+   ═══════════════════════════════ */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--primary-dark);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    filter: grayscale(30%);
+}
+
+.hero-title {
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    color: var(--text-light);
+}
+
+.hero-title .accent {
+    color: var(--accent-color);
+}
+
+.hero-stats {
+    position: absolute;
+    bottom: 40px;
+    right: 0;
+    display: flex;
+    gap: 1px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════
+   CARDS & ACCORDION
+   ═══════════════════════════════ */
+/* GAYA KARTU UMUM (APD, JOB, HEALTH) */
+.apd-card,
+.job-card,
+.health-card {
+    background: var(--bg-light);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition-base);
+    height: 100%;
+}
+
+.apd-card:hover,
+.job-card:hover,
+.health-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* GAYA KHUSUS KARTU HUKUM (DENGAN GARIS SAMPING) */
+.law-card {
+    border: none;
+    background: var(--bg-cream);
+    border-radius: 16px;
+    padding: 30px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s var(--ease-smooth);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Garis hijau di pinggir kartu hukum */
+.law-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-light);
+    /* Warna hijau asli */
+    border-radius: 16px 0 0 16px;
+    transition: 0.3s;
+}
+
+.law-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .08);
+}
+
+/* Berubah jadi kuning saat hover */
+.law-card:hover::before {
+    background: var(--accent-color);
+    /* Warna kuning asli */
+    width: 6px;
+}
+
+.law-num {
+    font-family: 'Bebas Neue', sans-serif;
+    /* Font wajib Bebas Neue */
+    font-size: 4rem;
+    /* Diperbesar agar terlihat tinggi */
+    font-weight: 400;
+    color: rgba(45, 106, 79, 0.12);
+    /* Warna hijau transparan sangat tipis */
+    line-height: 1;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.law-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--forest);
+    margin-bottom: 10px;
+}
+
+.law-desc {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════
+   RISK TABLE (KESELAMATAN)
+   ═══════════════════════════════ */
+.risk-table-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.risk-table thead tr {
+    background: var(--primary-dark);
+}
+
+.risk-table thead th {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 18px 24px;
+}
+
+.badge-risk {
+    display: inline-block;
+    font-size: .65rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+}
+
+.badge-fisik {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.badge-kimia {
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+}
+
+.badge-bio {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+/* ═══════════════════════════════
+   UTILITIES & ANIMATION
+   ═══════════════════════════════ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s var(--ease-smooth);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#back-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 46px;
+    height: 46px;
+    background: var(--accent-color);
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-base);
+    z-index: 999;
+}
+
+#back-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ═══════════════════════════════
+   FOOTER
+   ═══════════════════════════════ */
+footer {
+    background: var(--primary-dark);
+    padding: 80px 0 40px;
+    color: #fff;
+}
+
+.footer-brand {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    /* Tambahan dari style awal */
+}
+
+.footer-sub {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: .85rem;
+    margin-bottom: 24px;
+    /* Tambahan dari style awal */
+}
+
+/* Style Ikon Sosial Media (PENTING: Tadi Terlewat) */
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .08);
+    color: rgba(255, 255, 255, .6);
+    margin-right: 8px;
+    transition: var(--transition-base);
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    background: var(--accent-color);
+    /* Warna kuning */
+    color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+/* Navigasi & Links */
+.footer-label-nav {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .35);
+    margin-bottom: 14px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li a {
+    color: rgba(255, 255, 255, .55);
+    font-size: .85rem;
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+    transition: 0.25s ease;
+}
+
+.footer-links li a:hover {
+    color: #fff;
+    padding-left: 5px;
+    /* Efek dinamis */
+}
+
+.footer-info {
+    font-size: .88rem;
+    color: rgba(255, 255, 255, .55);
+    line-height: 1.7;
+}
+
+/* Divider & Copy */
+.footer-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 40px 0 20px;
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.footer-copy span {
+    color: var(--accent-color);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-stats {
+        position: relative;
+        bottom: 0;
+        margin-top: 40px;
+    }
+
+    .stat-box {
+        flex: 1;
+    }
+}
+
+
+/* --- DENAH ELEGANT VERSION --- */
+/* --- DENAH ELEGANT MIX --- */
+#denah {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #051a12 100%) !important;
+    padding: 100px 0;
+    position: relative;
+    color: white;
+}
+
+#denah .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: #ffffff !important;
+}
+
+#denah .lead-text {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.65) !important;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Frame Gambar: Tanpa padding agar gambar terlihat besar */
+.denah-frame {
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    margin-top: 30px;
+}
+
+.denah-frame img {
+    width: 100%;
+    display: block;
+}
+
+/* Tombol tetap kuning mencolok */
+.btn-denah {
+    background: var(--accent-color);
+    color: var(--primary-dark) !important;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    transition: .25s;
+}
+
+.btn-denah:hover {
+    background: #ffd156;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(249, 194, 46, 0.4);
+}
+
+/* --- ACCORDION ELEGANT FIX --- */
+#accordionK3 .accordion-item {
+    border: none !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #ffffff;
+    /* Ganti shadow biru menjadi hijau sangat halus */
+    box-shadow: 0 4px 15px rgba(27, 67, 50, 0.06);
+    transition: all 0.3s ease;
+}
+
+#accordionK3 .accordion-item:hover {
+    /* Shadow hijau sedikit lebih tegas saat di-hover */
+    box-shadow: 0 8px 25px rgba(27, 67, 50, 0.12);
+    transform: translateY(-2px);
+}
+
+#accordionK3 .accordion-button {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    /* Font bersih & modern */
+    font-weight: 700;
+    font-style: normal !important;
+    /* Hilangkan italic yang jelek */
+    font-size: 0.95rem;
+    color: var(--primary-dark) !important;
+    padding: 20px 25px;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+}
+
+/* State saat Accordion Terbuka */
+#accordionK3 .accordion-button:not(.collapsed) {
+    background: #f8faf9 !important;
+    /* Warna hijau sangat muda saat aktif */
+    color: var(--primary-mid) !important;
+}
+
+/* Ukuran Icon FontAwesome agar pas & tidak kegedean */
+.acc-icon {
+    font-size: 1.1rem;
+    margin-right: 15px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Khusus Accordion Risiko Tinggi (Merah Elegant) */
+.risk-item {
+    border: 1px solid rgba(239, 68, 68, 0.15) !important;
+    background: #fffcfc !important;
+}
+
+.risk-item .accordion-button {
+    color: #dc2626 !important;
+}
+
+/* --- MANAJEMEN RISIKO (KESELAMATAN) --- */
+#bahaya {
+    background: #ffffff;
+    padding: 100px 0;
+}
+
+/* Container Tabel */
+.risk-table-wrap {
+    background-color: #ffffff !important;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Header Tabel: Berikan warna gelap agar font putih kelihatan */
+.risk-table thead tr {
+    background-color: #0d2b1e !important;
+}
+
+.risk-table thead th {
+    background-color: #0d2b1e !important;
+    /* Hijau Gelap */
+    color: #ffffff !important;
+    /* Teks Putih Terang */
+    padding: 20px !important;
+    font-size: .75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    border: none !important;
+    vertical-align: middle !important;
+}
+
+/* Isi Tabel: Gunakan warna gelap agar terbaca di atas putih */
+.risk-table tbody td {
+    padding: 20px;
+    border-color: rgba(0, 0, 0, 0.05);
+    font-size: .875rem;
+    vertical-align: top;
+    color: #1a1a1a !important;
+    /* Pastikan teks isi tabel berwarna gelap */
+}
+
+.station-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary-dark);
+}
+
+/* Badge Risiko */
+.badge-risk {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+}
+
+.badge-fisik {
+    background: rgba(239, 68, 68, .1);
+    color: #dc2626;
+}
+
+.badge-kimia {
+    background: rgba(59, 130, 246, .1);
+    color: #2563eb;
+}
+
+.badge-bio {
+    background: rgba(34, 197, 94, .1);
+    color: #16a34a;
+}
+
+/* Info Bar di Bawah Tabel */
+.info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.info-pill-custom {
+    padding: 20px 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.pill-klasifikasi {
+    background: #f0f7ff;
+    border: 1px solid #c2d9ff;
+    color: #004085;
+}
+
+.pill-prosedur {
+    background: var(--primary-dark);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pill-prosedur i {
+    color: var(--accent-color);
+}
+
+/* --- APD CATALOG STYLES --- */
+.apd-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid var(--border-color);
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-sm);
+}
+
+.apd-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.apd-img-wrap {
+    width: 100%;
+    height: 200px;
+    /* Ukuran seragam untuk semua gambar */
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.apd-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Agar gambar tidak gepeng */
+    transition: transform 0.5s ease;
+}
+
+.apd-card:hover .apd-img-wrap img {
+    transform: scale(1.1);
+}
+
+.apd-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.apd-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.apd-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* --- JOB SPECIFIC APD GUIDES --- */
+.job-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    border-left: 5px solid #ddd;
+    /* Default border */
+    height: 100%;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-sm);
+}
+
+.job-card.danger {
+    border-left-color: #ef4444;
+}
+
+/* Merah untuk Risiko Tinggi */
+.job-card.success {
+    border-left-color: #10b981;
+}
+
+/* Hijau untuk Panen */
+.job-card.primary {
+    border-left-color: #3b82f6;
+}
+
+/* Biru untuk Utilitas */
+.job-card.secondary {
+    border-left-color: #6b7280;
+}
+
+/* Abu untuk Pendukung */
+
+.job-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.job-badge.danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.job-badge.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.job-badge.primary {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.job-badge.secondary {
+    background: rgba(107, 114, 128, 0.1);
+    color: #6b7280;
+}
+
+.job-title {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.job-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* --- HEALTH CARD REFINEMENT --- */
+
+.health-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 45px 35px;
+    height: 100%;
+    text-align: center;
+    border: 2px solid transparent; /* Awalnya tidak ada border */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); /* Shadow halus saat diam */
+    position: relative;
+}
+
+/* Efek saat kartu disentuh (Hover) */
+.health-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--primary-light); /* Muncul border hijau seperti gambar kartu 2 Anda */
+    box-shadow: 0 20px 50px rgba(27, 67, 50, 0.1); /* Shadow hijau tipis */
+}
+
+.health-icon {
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 20px;
+    margin: 0 auto 30px;
+    font-size: 2rem;
+    transition: 0.3s;
+}
+
+.health-card:hover .health-icon {
+    transform: scale(1.1);
+}
+
+/* Tipografi Perbaikan Font */
+.health-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.health-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+.health-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.health-list li {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    padding-left: 30px;
+    position: relative;
+    line-height: 1.4;
+}
+
+/* Ikon Ceklis */
+.health-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--primary-light);
+    font-size: 0.9rem;
+}
+
+.bg-primary-soft {
+    background: rgba(27, 67, 50, 0.1);
+    color: var(--primary-color);
+}
+
+.bg-accent-soft {
+    background: rgba(249, 194, 46, 0.1);
+    color: #b48a04;
+}
+
+.bg-success-soft {
+    background: rgba(82, 183, 136, 0.1);
+    color: var(--primary-light);
+}
+
+.health-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+}
+
+.health-subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.health-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.health-list li {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.health-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: var(--primary-light);
+}
+
+/* --- VIDEO SLIDER STYLES --- */
+.video-info-card {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    margin: 20px 60px;
+    /* Memberi ruang untuk tombol navigasi */
+    border: 1px solid var(--border-color);
+}
+
+.video-caption-pnl {
+    padding: 40px;
+}
+
+.video-caption-pnl h4 {
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.video-caption-pnl p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Kustomisasi Tombol Carousel agar lebih jelas */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: var(--primary-dark);
+    border-radius: 50%;
+    padding: 20px;
+    background-size: 50%;
+}
+
+@media (max-width: 991px) {
+    .video-info-card {
+        margin: 10px 40px;
+    }
+
+    .video-caption-pnl {
+        padding: 25px;
+    }
+} 
+
+/* --- CUSTOM CAROUSEL NAV (OUTSIDE) --- */
+
+.carousel-container {
+    padding: 0 70px; /* Ruang ekstra untuk tombol di samping luar */
+    position: relative;
+}
+
+.video-info-card {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    margin: 10px 5px;
+}
+
+/* Tombol Transparan Tipis */
+.custom-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1); /* Transparan */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Garis tipis */
+    border-radius: 50%;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.custom-nav-btn:hover {
+    background: var(--primary-dark);
+    color: white;
+    border-color: var(--primary-dark);
+}
+
+/* Posisi tombol tepat di luar padding */
+.carousel-control-prev.custom-nav-btn { left: 10px; }
+.carousel-control-next.custom-nav-btn { right: 10px; }
+
+/* Menghilangkan efek 'gepeng' pada icon */
+.custom-nav-btn i {
+    line-height: 1;
+}
+
+/* Membersihkan caption dari teks aneh */
+.video-caption-pnl p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
