@@ -30,32 +30,75 @@
     </div>
 </section>
 
-<section id="hukum">
+<section id="law" class="py-5">
     <div class="container">
         <div class="text-center mb-5 reveal">
-            <p class="section-label">Regulasi</p>
-            <h2 class="section-heading">Landasan Hukum <span class="hl">&amp; Regulasi</span></h2>
+            <p class="section-label">Regulasi & Standar</p>
+            <h2 class="section-heading">Landasan Hukum <span class="hl">&amp; Implementasi K3</span></h2>
+            <p class="text-muted mx-auto" style="max-width: 700px;">
+                Komitmen PT Nusantara Sawit Lestari dalam mematuhi regulasi nasional dan standar industri perkebunan demi keselamatan seluruh tenaga kerja.
+            </p>
         </div>
-        <div class="row g-4">
+
+        <div class="row g-4 mb-5">
             <div class="col-md-6 col-lg-4 reveal">
                 <div class="law-card">
                     <div class="law-num">01</div>
                     <p class="law-title">UU No. 1 Tahun 1970</p>
-                    <p class="law-desc">Induk regulasi Keselamatan Kerja di Indonesia yang mengatur kewajiban perusahaan melindungi tenaga kerja.</p>
+                    <p class="law-desc">Induk regulasi Keselamatan Kerja di Indonesia. Mengatur kewajiban penyediaan APD dan perlindungan fisik bagi pekerja dari risiko kecelakaan lapangan.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4 reveal">
                 <div class="law-card">
                     <div class="law-num">02</div>
-                    <p class="law-title">PP No. 50 Tahun 2012</p>
-                    <p class="law-desc">Pedoman utama dalam menyusun struktur manajemen K3 yang terintegrasi, mulai dari perencanaan hingga evaluasi kinerja keselamatan.</p>
+                    <p class="law-title">UU No. 13 Tahun 2003</p>
+                    <p class="law-desc">Pasal 86 & 87 menjamin hak setiap pekerja atas perlindungan K3 dan mewajibkan penerapan Sistem Manajemen K3 (SMK3) di perusahaan.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4 reveal">
                 <div class="law-card">
                     <div class="law-num">03</div>
-                    <p class="law-title">UU No. 13 Tahun 2003</p>
-                    <p class="law-desc">Menjamin hak setiap pekerja untuk mendapatkan perlindungan atas keselamatan dan kesehatan kerja.</p>
+                    <p class="law-title">Permentan No. 38 Tahun 2020</p>
+                    <p class="law-desc">Standar ISPO yang mengatur prinsip keberlanjutan dan perlindungan K3 khusus bagi petani sawit mandiri maupun pekerja perkebunan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 reveal">
+                <div class="d-flex align-items-start p-4 bg-white rounded-4 shadow-sm border-start border-4 border-warning h-100">
+                    <div class="icon-me-3 me-3 text-warning"><i class="fas fa-bolt fa-2x"></i></div>
+                    <div>
+                        <h6 class="fw-bold">K3 Listrik (Permenaker No. 12/2015)</h6>
+                        <p class="small text-muted mb-0">Prosedur penanganan darurat sengatan listrik: Matikan sumber, gunakan benda non-konduktor, dan lakukan CPR jika diperlukan.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="d-flex align-items-start p-4 bg-white rounded-4 shadow-sm border-start border-4 border-success h-100">
+                    <div class="icon-me-3 me-3 text-success"><i class="fas fa-flask fa-2x"></i></div>
+                    <div>
+                        <h6 class="fw-bold">Pengelolaan B3 & Pestisida (PP 74/2001)</h6>
+                        <p class="small text-muted mb-0">Kewajiban membaca label dan penanganan kontaminasi (bilas air mengalir 10-15 menit) saat terpapar bahan kimia perkebunan.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="d-flex align-items-start p-4 bg-white rounded-4 shadow-sm border-start border-4 border-danger h-100">
+                    <div class="icon-me-3 me-3 text-danger"><i class="fas fa-fire-extinguisher fa-2x"></i></div>
+                    <div>
+                        <h6 class="fw-bold">Tanggap Darurat (Kepmenaker 186/1999)</h6>
+                        <p class="small text-muted mb-0">Mewajibkan simulasi *Emergency Drill* berkala untuk pemadaman kebakaran, P3K (Permenaker 15/2008), dan kerja di ketinggian (Permenaker 9/2016).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="d-flex align-items-start p-4 bg-white rounded-4 shadow-sm border-start border-4 border-primary h-100">
+                    <div class="icon-me-3 me-3 text-primary"><i class="fas fa-mitten fa-2x"></i></div>
+                    <div>
+                        <h6 class="fw-bold">Mitigasi Risiko Perkebunan</h6>
+                        <p class="small text-muted mb-0">Kewajiban penggunaan sepatu bot dan sarung tangan sesuai UU 1/1970 untuk mencegah kecelakaan seperti tertusuk duri atau tertimpa pelepah.</p>
+                    </div>
                 </div>
             </div>
         </div>

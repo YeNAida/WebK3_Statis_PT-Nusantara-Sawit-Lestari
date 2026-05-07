@@ -26,6 +26,7 @@
                     Kelompok 3 - SIB 2B<br>
                     Anandya Almas Febyantoro<br>
                     Naufal Alif Adjani<br>
+                    Syafrida Ade Aulia Hakim<br>
                     Yola Nur Aida<br>
                     Politeknik Negeri Malang
                 </p>
