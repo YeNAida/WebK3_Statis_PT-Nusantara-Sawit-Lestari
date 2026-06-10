@@ -47,21 +47,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // 3. AUTO-ACTIVE NAVBAR LINK
-    // Logika ini otomatis mendeteksi halaman mana yang sedang dibuka
-    const currentPage = window.location.pathname.split('/').pop() || 'index.php';
-    const lingkunganPages = ['denah_full.php', 'keselamatan.php', 'apd.php'];
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPage) {
-            link.classList.add('active');
-        }
-    });
-
-    // Aktifkan parent dropdown jika sedang di halaman Lingkungan Kerja
-    if (lingkunganPages.includes(currentPage)) {
-        const dropdownToggle = document.querySelector('.nav-link.dropdown-toggle');
-        if (dropdownToggle) dropdownToggle.classList.add('active');
-    }
 });

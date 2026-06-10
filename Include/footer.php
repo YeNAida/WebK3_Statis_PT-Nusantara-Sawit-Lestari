@@ -1,3 +1,7 @@
+<?php
+    $is_pages = strpos($_SERVER['SCRIPT_NAME'], '/pages/') !== false;
+    $base_url = $is_pages ? '../' : './';
+?>
 <footer>
     <div class="container">
         <div class="row align-items-start g-4 mb-4">
@@ -13,11 +17,12 @@
             <div class="col-lg-3 offset-lg-1">
                 <p class="footer-label-nav">Navigasi</p>
                 <ul class="footer-links">
-                    <li><a href="index.php">Profil Perusahaan</a></li>
-                    <li><a href="index.php#hukum">Landasan Hukum</a></li>
-                    <li><a href="pages/denah_full.php">Denah Lingkungan Kerja</a></li>
-                    <li><a href="pages/keselamatan.php">Manajemen Risiko</a></li>
-                    <li><a href="pages/apd.php">Standard APD</a></li>
+                    <li><a href="<?php echo $base_url; ?>index.php">Profil Perusahaan</a></li>
+                    <li><a href="<?php echo $base_url; ?>pages/smk3.php">SMK3</a></li>
+                    <li><a href="<?php echo $base_url; ?>index.php#hukum">Landasan Hukum</a></li>
+                    <li><a href="<?php echo $base_url; ?>pages/denah_full.php">Denah Lingkungan Kerja</a></li>
+                    <li><a href="<?php echo $base_url; ?>pages/keselamatan.php">Manajemen Risiko</a></li>
+                    <li><a href="<?php echo $base_url; ?>pages/apd.php">Standard APD</a></li>
                 </ul>
             </div>
             <div class="col-lg-3">

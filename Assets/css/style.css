@@ -146,9 +146,9 @@ section {
     transition: var(--transition-base);
 }
 
-.dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--accent-color);
+.dropdown-item:hover, .dropdown-item.active {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--accent-color) !important;
 }
 
 /* ═══════════════════════════════
